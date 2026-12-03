@@ -4,17 +4,26 @@ Skill Bahasa Melayu untuk menghasilkan reel explainer animasi stick-figure mengg
 
 ## Kandungan
 
-- `SKILL.md` — arahan skill untuk VO Melayu, penyelarasan masa dengan faster-whisper bahasa `ms`, binaan reel, dan semakan lembaran kenalan.
+- `SKILL.md` — aliran kerja VO Melayu, penyelarasan masa dengan faster-whisper bahasa `ms`, binaan reel dan lembaran kenalan.
+- `support/kit/bm.sh` dan `support/kit/ms/sherpa_onnx.py` — pembungkus dan adapter untuk menggantikan penyelarasan Parakeet dengan faster-whisper bahasa Melayu.
 
-## Keperluan
+## Sediakan enjin dan penyelarasan BM
 
-Skill ini menggunakan enjin [Claude Animation Skills](https://github.com/artemnovitckii/claude-animation-skills). Klon enjin itu ke `~/claude-animation-skills` dan sediakan alat VO dengan:
+Klon enjin ke lokasi yang digunakan oleh skill:
 
 ```bash
+git clone https://github.com/artemnovitckii/claude-animation-skills.git ~/claude-animation-skills
 bash ~/claude-animation-skills/kit/setup.sh --voice
+~/claude-animation-skills/kit/.venv/bin/python -m pip install faster-whisper
 ```
 
-Penyelarasan Bahasa Melayu menggunakan `kit/bm.sh` dan memerlukan sokongan `faster-whisper` bahasa `ms`.
+Dari direktori repo ini, pasang fail sokongan BM ke dalam checkout enjin:
+
+```bash
+mkdir -p ~/claude-animation-skills/kit/ms
+cp support/kit/bm.sh ~/claude-animation-skills/kit/bm.sh
+cp support/kit/ms/sherpa_onnx.py ~/claude-animation-skills/kit/ms/sherpa_onnx.py
+```
 
 ## Pasang skill
 
@@ -32,4 +41,4 @@ mkdir -p ~/.claude/skills/stick-figure-bm
 cp SKILL.md ~/.claude/skills/stick-figure-bm/SKILL.md
 ```
 
-Selepas dipasang, panggil sebagai `$stick-figure-bm` dalam Codex atau `/stick-figure-bm` dalam Claude Code.
+Kemudian panggil `$stick-figure-bm` dalam Codex atau `/stick-figure-bm` dalam Claude Code.
